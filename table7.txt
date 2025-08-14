@@ -1,0 +1,36 @@
+Customers Table :
+
+| CustomerID | CustomerName    | Country |
+| ---------- | --------------- | ------- |
+| 1          | Alice Johnson   | USA     |
+| 2          | Bob Smith       | UK      |
+| 3          | Carlos Martinez | Spain   |
+
+
+Orders Table :
+
+| OrderID | CustomerID | OrderDate  | TotalAmount |
+| ------- | ---------- | ---------- | ----------- |
+| 1       | 1          | 2025-01-10 | 250.00      |
+| 2       | 1          | 2025-02-15 | 450.00      |
+| 3       | 2          | 2025-03-05 | 300.00      |
+| 4       | 3          | 2025-03-12 | 500.00      |
+
+
+The View: 
+
+
+| CustomerName    | Country | TotalOrders | TotalSales | AvgOrderValue |
+| --------------- | ------- | ----------- | ---------- | ------------- |
+| Alice Johnson   | USA     | 2           | 700.00     | 350.00        |
+| Carlos Martinez | Spain   | 1           | 500.00     | 500.00        |
+| Bob Smith       | UK      | 1           | 300.00     | 300.00        |
+
+
+Security Advantage :
+
+GRANT SELECT ON SalesSummary TO 'report_user'@'%';
+
+-report_user can query aggregated sales info.
+-They cannot see sensitive columns from Customers or Orders that aren’t exposed in the view.
+-Reduces risk of data leaks.

@@ -1,0 +1,47 @@
+# Create base tables
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+    CustomerName VARCHAR(100) NOT NULL,
+    Country VARCHAR(50)
+);
+
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY AUTO_INCREMENT,
+    CustomerID INT,
+    OrderDate DATE,
+    TotalAmount DECIMAL(10, 2),
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+# Insert sample data
+INSERT INTO Customers (CustomerName, Country) VALUES
+('Alice Johnson', 'USA'),
+('Bob Smith', 'UK'),
+('Carlos Martinez', 'Spain');
+
+INSERT INTO Orders (CustomerID, OrderDate, TotalAmount) VALUES
+(1, '2025-01-10', 250.00),
+(1, '2025-02-15', 450.00),
+(2, '2025-03-05', 300.00),
+(3, '2025-03-12', 500.00);
+
+#Create a VIEW with a complex SELECT
+CREATE VIEW SalesSummary AS
+SELECT 
+    c.CustomerName,
+    c.Country,
+    COUNT(o.OrderID) AS TotalOrders,
+    SUM(o.TotalAmount) AS TotalSales,
+    AVG(o.TotalAmount) AS AvgOrderValue
+FROM Customers c
+JOIN Orders o ON c.CustomerID = o.CustomerID
+GROUP BY c.CustomerName, c.Country
+ORDER BY TotalSales DESC;
+
+#Using the VIEW (abstraction & security)
+ #Now users can query the summary without touching Customers/Orders directly
+SELECT * FROM SalesSummary;
+
+# Security benefit example
+#In production, you can grant SELECT only on the view, not on base tables:
+GRANT SELECT ON SalesSummary TO 'report_user'@'%';
